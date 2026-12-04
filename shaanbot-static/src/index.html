@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf6ed">
+<title>Growdoro · Focus Garden</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="mast"><img src="./icon.svg" width="44" height="44" alt=""><div><p class="eyebrow">SHAANBOT · SHARED FOCUS</p><h1>Growdoro</h1></div><p id="connection" role="status">Connecting…</p></header>
+<main>
+  <section class="card timer" aria-labelledby="timer-heading">
+    <h2 id="timer-heading">Focus timer</h2>
+    <div id="countdown" role="timer" aria-label="Time remaining">—:—</div>
+    <p id="timer-status">Waiting for timer</p>
+    <div class="controls">
+      <label id="duration">Minutes <input id="minutes" type="number" min="1" max="120" value="25" required inputmode="numeric"></label>
+      <button id="toggle" disabled>Start</button>
+      <button id="cancel" class="secondary" hidden disabled>Cancel</button>
+    </div>
+  </section>
+  <details class="card" id="connection-box">
+    <summary>Connection settings</summary>
+    <p>Use your Shaanbot Pomodoro owner token. It stays in this browser tab and is only sent to Shaanbot.</p>
+    <form id="connection-form" class="controls">
+      <label>Access token <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+      <button type="submit">Connect</button>
+      <button id="forget" class="secondary" type="button">Forget token</button>
+    </form>
+  </details>
+  <p id="feedback" role="status"></p>
+  <section class="card garden" aria-labelledby="garden-heading">
+    <header><div><p class="eyebrow">ISOMETRIC GARDEN</p><h2 id="garden-heading">Grow at your own pace</h2></div><div class="camera"><button id="out" class="secondary" aria-label="Zoom out">−</button><button id="in" class="secondary" aria-label="Zoom in">+</button><button id="center" class="secondary">Center</button></div></header>
+    <p class="hint">Tap a tile or enter its coordinates. Drag to move the map.</p>
+    <canvas id="board" aria-label="Growdoro isometric garden" aria-describedby="coordinate-help"></canvas>
+    <div class="coordinates" id="coordinate-help">
+      <label>X <input id="x" type="number" min="-12" max="12" value="0"></label>
+      <label>Y <input id="y" type="number" min="-12" max="12" value="0"></label>
+      <label>Level <input id="z" type="number" min="0" max="5" value="0"></label>
+      <button id="place" disabled>Place selected block</button>
+      <button id="remove" class="secondary" disabled>Remove block</button>
+    </div>
+  </section>
+  <div class="shelves">
+    <section class="card" aria-labelledby="packs-heading"><h2 id="packs-heading">Packs</h2><p id="no-packs">Finish a focus session to earn a pack.</p><ul id="packs" class="items"></ul></section>
+    <section class="card" aria-labelledby="inventory-heading"><h2 id="inventory-heading">Inventory</h2><p id="no-inventory">Claim a pack to get your first blocks.</p><div id="inventory" class="inventory"></div></section>
+    <section class="card" aria-labelledby="history-heading"><h2 id="history-heading">Recent sessions</h2><p id="no-history">No completed focus sessions yet.</p><ol id="history" class="items"></ol></section>
+  </div>
+  <dialog id="rewards" aria-labelledby="reward-title">
+    <p class="eyebrow">SESSION COMPLETE</p>
+    <h2 id="reward-title">You opened a pack</h2>
+    <div id="reward-cards" class="inventory" aria-label="Pack rewards"></div>
+    <form method="dialog"><button>Back to garden</button></form>
+  </dialog>
+</main>
+</body>
+</html>
