@@ -26,6 +26,7 @@ import {
   getBlockDisplayImage,
 } from "../constants/blocks";
 import PackOpeningModal from "./PackOpeningModal";
+import SharedFocusTimer from "./SharedFocusTimer";
 import NumberFlow, { NumberFlowGroup } from "@number-flow/react";
 import { useAuth } from "../contexts/auth-context";
 import AuthButton from "./AuthButton";
@@ -608,6 +609,9 @@ const MainSlideover = memo(function MainSlideover({
 
   const { user, profile, sessionId } = useAuth();
   const effectiveSessionId = user?.id || sessionId || browserSessionId;
+  const [sharedOwner, setSharedOwner] = useState<string | null>(null);
+  const sharedAvailable = process.env.NEXT_PUBLIC_SHARED_POMODORO === "1" && Boolean(user?.refresh_token && profile);
+  const usingShared = sharedAvailable && sharedOwner === user?.id;
 
   // Refs for timer optimization
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -1228,6 +1232,17 @@ const MainSlideover = memo(function MainSlideover({
               />
             </div>
           </div>
+          {sharedAvailable && (
+            <SharedFocusTimer
+              key={user.id}
+              token={user.refresh_token}
+              enabled={usingShared}
+              visible={activeTab === "timer" && isExpanded}
+              canEnable={!activeSession && !isLoading && !sessions.some(session => !session.completedAt)}
+              onEnable={() => setSharedOwner(user.id)}
+              onDisable={() => setSharedOwner(null)}
+            />
+          )}
           <AnimatePresence mode="wait">
             {activeTab && isExpanded && (
               <motion.div
@@ -1238,7 +1253,7 @@ const MainSlideover = memo(function MainSlideover({
                 transition={{ duration: 0.1, type: "tween" }}
                 className="p-4 flex-1 min-h-0"
               >
-                {activeTab === "timer" && (
+                {activeTab === "timer" && !usingShared && (
                   <div className="h-full">
                     <div className="rounded-lg space-y-4">
                       {!activeSession ? (
